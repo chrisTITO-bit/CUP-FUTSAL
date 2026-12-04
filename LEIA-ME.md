@@ -1,0 +1,9 @@
+# Futsal Cup
+1. Crie um projeto em https://supabase.com e abra SQL Editor. Execute banco.sql uma única vez em um projeto vazio.
+2. Em Authentication > Users, crie um usuário administrador com e-mail e senha. Desabilite inscrições públicas nas configurações de autenticação. Copie o UUID do usuário.
+3. No SQL Editor execute: `insert into public.admins(id) values ('UUID_DO_USUARIO');` substituindo o UUID.
+4. Em config.js informe a URL do projeto e a chave publishable (ou anon legada). Nunca use service_role ou secret no navegador.
+5. Sirva os arquivos com `python -m http.server 8000` dentro da pasta e abra http://localhost:8000. Para publicar, envie os arquivos estáticos para uma hospedagem HTTPS; não é necessário publicar banco.sql.
+6. Abra Administração, entre, cadastre todas as equipes e atletas antes de gerar as rodadas. O calendário usa turno único, com folgas para quantidade ímpar. Defina datas e locais. Registre cada gol na súmula; o placar é calculado a partir dos eventos. Encerre a partida para contabilizar pontos e artilharia. Para corrigir eventos, reabra a partida, exclua o evento pelo ID e registre novamente.
+
+Regras: 3/1/0 pontos; desempate por vitórias, saldo, gols pró e nome. Gols contra contam para o adversário e não para a artilharia. Não há limite fixo de equipes, mas o número de jogos cresce quadraticamente e há limites de infraestrutura. Não cadastre equipes depois do sorteio: não há regeneração automática. A versão inicial não inclui edição/exclusão de equipes e atletas pela interface, escudos, suspensões automáticas, exportação de súmula ou atualização em tempo real. Nomes de atletas são públicos: obtenha autorização adequada e não inclua dados pessoais desnecessários. Teste em projeto de homologação antes de usar em campeonato real. Não foi executado contra um Supabase real.
